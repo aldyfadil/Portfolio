@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frontend Developer Portfolio - Membangun website bisnis dan landing page modern, responsive, dan high-converting.">
+    <title>Frontend Developer | Modern Web Experiences</title>
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-dark': '#0F0F0F',
+                        'accent-primary': '#6366F1', /* Indigo */
+                        'accent-secondary': '#7C3AED', /* Purple */
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0F0F0F;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #6366F1, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-scrolled {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Card Hover Effects */
+        .project-card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.15);
+        }
+        .project-card .project-img {
+            transition: transform 0.7s ease;
+        }
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F0F0F; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6366F1; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent-primary selection:text-white">
+
+    <!-- Ambient Background Glow -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-accent-primary/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-accent-secondary/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-accent-primary/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <a href="#" class="text-2xl font-poppins font-bold tracking-tighter">
+                DEV<span class="text-accent-primary">.</span>
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center font-inter text-sm text-gray-300 font-medium">
+                <a href="#about" class="hover:text-white hover:text-gradient transition-all duration-300">About</a>
+                <a href="#skills" class="hover:text-white hover:text-gradient transition-all duration-300">Skills</a>
+                <a href="#projects" class="hover:text-white hover:text-gradient transition-all duration-300">Work</a>
+                <a href="#contact" class="bg-white text-bg-dark px-6 py-2.5 rounded-full hover:bg-accent-primary hover:text-white transition-all duration-300 font-semibold shadow-[0_0_15px_rgba(255,255,255,0.1)]">Hire Me</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-gray-300 hover:text-white transition">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 pb-12">
+        <div class="max-w-5xl mx-auto px-6 md:px-12 text-center reveal">
+            <div class="inline-block glass px-4 py-1.5 rounded-full text-xs font-inter font-medium text-gray-300 mb-8 border border-white/10 backdrop-blur-md">
+                <span class="inline-block w-2 h-2 rounded-full bg-accent-primary mr-2 animate-pulse"></span> Available for Freelance Work
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-poppins font-bold mb-8 leading-[1.1] tracking-tight">
+                Frontend Developer Who Builds <br class="hidden md:block">
+                <span class="text-gradient">Clean & High-Converting</span> Websites.
+            </h1>
+            
+            <p class="font-inter text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-12 font-light leading-relaxed">
+                Saya membantu bisnis membangun website modern, responsive, dan menarik secara visual untuk meningkatkan branding & conversion rate.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center mb-20">
+                <a href="#projects" class="w-full sm:w-auto bg-gradient-to-r from-accent-primary to-accent-secondary text-white px-8 py-4 rounded-full font-semibold hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] transition-all duration-300 transform hover:-translate-y-1">View Projects</a>
+                <a href="#contact" class="w-full sm:w-auto glass text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1">Let's Talk</a>
+            </div>
+
+            <!-- Tech Stack Ticker -->
+            <div class="pt-8 border-t border-white/5 reveal reveal-delay-2">
+                <p class="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-6">Tech Stack</p>
+                <div class="flex flex-wrap justify-center gap-8 md:gap-12 opacity-70">
+                    <div class="flex items-center gap-2 text-gray-300 hover:text-white transition"><i class="fab fa-html5 text-2xl"></i> <span class="font-inter font-medium">HTML5</span></div>
+                    <div class="flex items-center gap-2 text-gray-300 hover:text-white transition"><i class="fab fa-css3-alt text-2xl"></i> <span class="font-inter font-medium">CSS3</span></div>
+                    <div class="flex items-center gap-2 text-gray-300 hover:text-white transition"><i class="fab fa-js text-2xl"></i> <span class="font-inter font-medium">JavaScript</span></div>
+                    <div class="flex items-center gap-2 text-gray-300 hover:text-white transition"><i class="fab fa-react text-2xl"></i> <span class="font-inter font-medium">React.js</span></div>
+                    <div class="flex items-center gap-2 text-gray-300 hover:text-white transition">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.001,4.8c-3.208,0-5.247,1.113-6.115,3.339c1.255-1.113,2.697-1.391,4.327-0.835c0.916,0.313,1.57,0.984,2.296,1.728 C13.626,10.18,14.935,11.5,18.116,11.5c3.208,0,5.247-1.113,6.115-3.339c-1.255,1.113-2.697,1.391-4.327,0.835 c-0.916-0.313-1.57-0.984-2.296-1.728C16.495,6.12,15.186,4.8,12.001,4.8z M5.886,11.5c-3.208,0-5.247,1.113-6.115,3.339 c1.255-1.113,2.697-1.391,4.327-0.835c0.916,0.313,1.57,0.984,2.296,1.728c1.117,1.148,2.426,2.468,5.607,2.468 c3.208,0,5.247-1.113,6.115-3.339c-1.255,1.113-2.697,1.391-4.327,0.835c-0.916-0.313-1.57-0.984-2.296-1.728 C10.38,12.82,9.071,11.5,5.886,11.5z"/></svg>
+                        <span class="font-inter font-medium">Tailwind</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT I DELIVER SECTION -->
+    <section class="py-20 border-y border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-accent-primary/20 text-accent-primary flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-poppins font-semibold mb-3">Fast Website</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Website dengan performa optimal, loading cepat, dan teroptimasi untuk menekan bounce rate.</p>
+                </div>
+                <div class="glass p-8 rounded-2xl reveal reveal-delay-1">
+                    <div class="w-12 h-12 rounded-xl bg-accent-secondary/20 text-accent-secondary flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-poppins font-semibold mb-3">Clean UI</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Desain antarmuka modern, estetik, dan rapi yang merepresentasikan kredibilitas brand Anda.</p>
+                </div>
+                <div class="glass p-8 rounded-2xl reveal reveal-delay-2">
+                    <div class="w-12 h-12 rounded-xl bg-accent-primary/20 text-accent-primary flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-mobile-screen"></i>
+                    </div>
+                    <h3 class="text-xl font-poppins font-semibold mb-3">Mobile Responsive</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Tampilan yang beradaptasi sempurna di semua perangkat (Mobile, Tablet, Desktop).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & SKILLS SECTION -->
+    <section id="about" class="py-32">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <!-- About Text -->
+                <div class="reveal">
+                    <h4 class="text-accent-primary font-inter font-semibold tracking-widest uppercase text-xs mb-4">About Me</h4>
+                    <h2 class="text-4xl md:text-5xl font-poppins font-bold mb-8 leading-tight">
+                        I build <span class="text-gradient">modern web experiences.</span>
+                    </h2>
+                    <div class="space-y-6 text-gray-400 font-light leading-relaxed">
+                        <p>
+                            Saya adalah seorang Frontend Developer yang spesialis dalam pembuatan website untuk bisnis dan landing page dengan desain yang modern, clean, dan user-friendly.
+                        </p>
+                        <p>
+                            Fokus saya bukan hanya sekadar menulis kode, tetapi memberikan <strong class="text-white font-medium">solusi bisnis</strong> melalui pengembangan antarmuka (UI) yang menarik secara visual dan memiliki konversi tinggi. Saya memastikan setiap baris kode yang ditulis berdampak pada pengalaman pengguna yang lebih baik.
+                        </p>
+                        <p class="text-white font-inter font-medium text-lg border-l-2 border-accent-primary pl-4 py-1 mt-6 italic">
+                            "Clean code. Clean design. Great results."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Skills Grid -->
+                <div class="reveal">
+                    <h4 class="text-white font-poppins font-semibold mb-6">Technical Skills</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass p-5 rounded-xl border border-white/5 hover:border-accent-primary/50 transition-colors">
+                            <div class="flex justify-between items-center mb-3">
+                                <i class="fab fa-html5 text-orange-500 text-2xl"></i>
+                                <span class="text-xs text-gray-500">Advanced</span>
+                            </div>
+                            <h5 class="font-semibold text-sm">HTML5</h5>
+                        </div>
+                        <div class="glass p-5 rounded-xl border border-white/5 hover:border-accent-primary/50 transition-colors">
+                            <div class="flex justify-between items-center mb-3">
+                                <i class="fab fa-css3-alt text-blue-500 text-2xl"></i>
+                                <span class="text-xs text-gray-500">Advanced</span>
+                            </div>
+                            <h5 class="font-semibold text-sm">CSS3 / Tailwind</h5>
+                        </div>
+                        <div class="glass p-5 rounded-xl border border-white/5 hover:border-accent-primary/50 transition-colors">
+                            <div class="flex justify-between items-center mb-3">
+                                <i class="fab fa-js text-yellow-400 text-2xl"></i>
+                                <span class="text-xs text-gray-500">Intermediate</span>
+                            </div>
+                            <h5 class="font-semibold text-sm">JavaScript</h5>
+                        </div>
+                        <div class="glass p-5 rounded-xl border border-white/5 hover:border-accent-primary/50 transition-colors">
+                            <div class="flex justify-between items-center mb-3">
+                                <i class="fab fa-react text-cyan-400 text-2xl"></i>
+                                <span class="text-xs text-gray-500">Intermediate</span>
+                            </div>
+                            <h5 class="font-semibold text-sm">React.js</h5>
+                        </div>
+                        <div class="glass p-5 rounded-xl border border-white/5 hover:border-accent-primary/50 transition-colors col-span-2">
+                            <div class="flex justify-between items-center mb-3">
+                                <i class="fab fa-github text-white text-2xl"></i>
+                                <span class="text-xs text-gray-500">Version Control</span>
+                            </div>
+                            <h5 class="font-semibold text-sm">Git & GitHub Workflow</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION 🔥 -->
+    <section id="projects" class="py-32 bg-white/[0.02] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-20 reveal">
+                <h4 class="text-accent-primary font-inter font-semibold tracking-widest uppercase text-xs mb-4">Selected Work</h4>
+                <h2 class="text-4xl md:text-5xl font-poppins font-bold">Featured Projects</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- FEATURED 1: Cafe Website -->
+                <div class="project-card glass rounded-2xl overflow-hidden border border-white/10 flex flex-col reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute top-4 left-4 z-10 bg-accent-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">Featured</div>
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop" alt="Cafe Website" class="w-full h-full object-cover project-img">
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-poppins font-bold mb-3">Hygge Cafe Website</h3>
+                        <p class="text-gray-400 text-sm font-light mb-6 flex-grow">Website cafe dengan desain aesthetic dan modern (Scandinavian vibe) untuk meningkatkan daya tarik visual brand F&B dan mendorong reservasi.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">HTML</span>
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">Tailwind CSS</span>
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">JavaScript</span>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <a href="https://cafe-website-481p.vercel.app/" target="_blank" class="flex-1 text-center bg-white text-bg-dark py-2.5 rounded-lg text-xs font-semibold hover:bg-gray-200 transition"><i class="fas fa-external-link-alt mr-2"></i> Live Demo</a>
+                            <a href="#" class="flex-1 text-center glass text-white py-2.5 rounded-lg text-xs font-semibold hover:bg-white/10 transition"><i class="fab fa-github mr-2"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FEATURED 2: Amanttara -->
+                <div class="project-card glass rounded-2xl overflow-hidden border border-white/10 flex flex-col reveal reveal-delay-1">
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute top-4 left-4 z-10 bg-accent-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">Corporate</div>
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" alt="Amanttara Corporate" class="w-full h-full object-cover project-img">
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-poppins font-bold mb-3">Amanttara.co.id</h3>
+                        <p class="text-gray-400 text-sm font-light mb-6 flex-grow">Corporate website modern yang dirancang khusus untuk meningkatkan kredibilitas brand, trust, dan menampilkan profil perusahaan secara profesional.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">React.js</span>
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">Tailwind CSS</span>
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">Framer Motion</span>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <a href="#" class="flex-1 text-center bg-white text-bg-dark py-2.5 rounded-lg text-xs font-semibold hover:bg-gray-200 transition"><i class="fas fa-external-link-alt mr-2"></i> Live Demo</a>
+                            <a href="#" class="flex-1 text-center glass text-white py-2.5 rounded-lg text-xs font-semibold hover:bg-white/10 transition"><i class="fab fa-github mr-2"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3: Movie Booking App -->
+                <div class="project-card glass rounded-2xl overflow-hidden border border-white/10 flex flex-col reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=800&auto=format&fit=crop" alt="Movie Booking App" class="w-full h-full object-cover project-img">
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-poppins font-bold mb-3">Movie Booking App</h3>
+                        <p class="text-gray-400 text-sm font-light mb-6 flex-grow">Aplikasi web interaktif untuk simulasi pemesanan tiket bioskop. Dilengkapi dengan dynamic UI untuk pemilihan kursi dan state management.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">React.js</span>
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">Tailwind CSS</span>
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">Supabase</span>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <a href="https://pemesanan-bioskop-online.vercel.app/" target="_blank" class="flex-1 text-center bg-white text-bg-dark py-2.5 rounded-lg text-xs font-semibold hover:bg-gray-200 transition"><i class="fas fa-external-link-alt mr-2"></i> Live Demo</a>
+                            <a href="#" class="flex-1 text-center glass text-white py-2.5 rounded-lg text-xs font-semibold hover:bg-white/10 transition"><i class="fab fa-github mr-2"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 4: Coffee Strava -->
+                <div class="project-card glass rounded-2xl overflow-hidden border border-white/10 flex flex-col reveal reveal-delay-1">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=800&auto=format&fit=crop" alt="Coffee Strava" class="w-full h-full object-cover project-img">
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-poppins font-bold mb-3">Coffee Strava</h3>
+                        <p class="text-gray-400 text-sm font-light mb-6 flex-grow">Website coffee shop modern dengan UI yang clean, interaktif, dan sangat responsif untuk berbagai ukuran layar.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">HTML</span>
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">Tailwind CSS</span>
+                            <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">Vanilla JS</span>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <a href="https://coffee-strava.vercel.app/" target="_blank" class="flex-1 text-center bg-white text-bg-dark py-2.5 rounded-lg text-xs font-semibold hover:bg-gray-200 transition"><i class="fas fa-external-link-alt mr-2"></i> Live Demo</a>
+                            <a href="#" class="flex-1 text-center glass text-white py-2.5 rounded-lg text-xs font-semibold hover:bg-white/10 transition"><i class="fab fa-github mr-2"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PROJECT 5: KaranganBungaMKS -->
+                <div class="project-card glass rounded-2xl overflow-hidden border border-white/10 flex flex-col reveal md:col-span-2 lg:w-2/3 lg:mx-auto">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?q=80&w=800&auto=format&fit=crop" alt="Karangan Bunga MKS" class="w-full h-full object-cover project-img">
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow text-center md:text-left">
+                        <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+                            <h3 class="text-2xl font-poppins font-bold mb-2 md:mb-0">KaranganBungaMKS.com</h3>
+                            <div class="flex flex-wrap justify-center gap-2">
+                                <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">Landing Page</span>
+                                <span class="text-[10px] border border-white/20 px-3 py-1 rounded-full text-gray-300">Conversion</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light mb-6">Landing page bisnis lokal dengan fokus pada konversi, CTA yang jelas, dan kemudahan pemesanan via WhatsApp terintegrasi.</p>
+                        
+                        <div class="flex gap-4 mt-auto justify-center md:justify-start">
+                            <a href="#" class="w-1/2 md:w-auto text-center bg-white text-bg-dark px-6 py-2.5 rounded-lg text-xs font-semibold hover:bg-gray-200 transition"><i class="fas fa-external-link-alt mr-2"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL (EXTRA) -->
+    <section class="py-24 border-b border-white/5">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <i class="fas fa-quote-left text-4xl text-accent-primary/50 mb-6"></i>
+            <h2 class="text-2xl md:text-3xl font-poppins font-medium leading-relaxed mb-8">
+                "Proses kerjanya sangat profesional. Website yang dihasilkan tidak hanya terlihat premium, tetapi juga loadingnya sangat cepat. <span class="text-gradient font-bold">Highly recommended frontend developer!</span>"
+            </h2>
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-xl font-bold">C</div>
+                <div class="text-left">
+                    <p class="font-bold text-sm">Client Name</p>
+                    <p class="text-xs text-gray-500">Business Owner</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-32 relative overflow-hidden">
+        <!-- Glow Behind Contact -->
+        <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-accent-primary/20 rounded-full mix-blend-screen filter blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <h2 class="text-5xl md:text-7xl font-poppins font-bold mb-8 tracking-tighter">
+                Let's Work <span class="text-gradient">Together</span>.
+            </h2>
+            <p class="text-gray-400 font-light text-lg mb-12 max-w-2xl mx-auto">
+                Tertarik untuk membangun website profesional untuk bisnis Anda? Atau memiliki peluang kerjasama? Mari diskusikan proyek Anda.
+            </p>
+            
+            <a href="mailto:hello@yourdomain.com" class="inline-block bg-white text-bg-dark px-10 py-5 rounded-full font-bold text-lg hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all duration-300 transform hover:-translate-y-1 mb-16">
+                <i class="fas fa-envelope mr-2"></i> hello@yourdomain.com
+            </a>
+
+            <div class="flex justify-center gap-6">
+                <a href="#" class="w-14 h-14 glass rounded-full flex items-center justify-center text-xl hover:bg-accent-primary hover:text-white hover:border-accent-primary transition-all duration-300" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" class="w-14 h-14 glass rounded-full flex items-center justify-center text-xl hover:bg-white hover:text-bg-dark transition-all duration-300" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="w-14 h-14 glass rounded-full flex items-center justify-center text-xl hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all duration-300" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-8 text-center text-gray-500 font-inter text-xs">
+        <p>© 2024 Frontend Developer Portfolio. Designed & Built with Precision.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Sticky Navbar dengan Glassmorphism effect saat di-scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('py-6');
+                navbar.classList.add('py-4');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.add('py-6');
+                navbar.classList.remove('py-4');
+            }
+        });
+
+        // 2. Scroll Reveal Animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Trigger animasi cuma sekali
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // 3. Mobile Menu Toggle (Simple Alert/Logic placeholder)
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        mobileBtn.addEventListener('click', () => {
+            // Bisa diekspansi untuk full screen menu overlay
+            alert('Navigation Menu (Bisa di custom untuk mobile view)');
+        });
+    </script>
+</body>
+</html>
